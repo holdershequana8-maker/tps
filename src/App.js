@@ -5,7 +5,7 @@ import './App.css';
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzTByCj4hbBCub6jsrMXFuzeRorDzMtTO2j1G_54uDFN8ZBtt4awvS-LXrecNysGyN-vQ/exec';
 
 const STORE_ID   = 'STR-001';
-const STORE_NAME = 'QUICK MART';
+const STORE_NAME = 'HOLDERS SHOPPING COMPLEX';
 const TAX_RATE   = 0.08875; // 8.875%
 
 // ── PRODUCT CATALOG ────────────────────────────────────────────────────────
@@ -596,7 +596,7 @@ export default function App() {
             {status && <div className={`status-msg ${status.type}`}>{status.message}</div>}
 
             <button className="submit-btn" onClick={handleSubmit} disabled={submitting || cartItems.length === 0}>
-              {submitting ? 'PROCESSING...' : `COMMIT TRANSACTION  —  $${fmt(total)}`}
+              {submitting ? 'PROCESSING...' : `SUBMIT  —  $${fmt(total)}`}
             </button>
           </section>
 
