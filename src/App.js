@@ -50,6 +50,24 @@ function normalizeDate(raw) {
   return s;
 }
 
+// Sheets returns time-only values anchored to 1899-12-30 (its internal epoch),
+// e.g. "1899-12-30T14:22:17.000Z". Extract the UTC time components directly.
+function normalizeTime(raw) {
+  const s = String(raw);
+  if (s.includes('T')) {
+    const d = new Date(s);
+    if (!isNaN(d.getTime())) {
+      const h   = d.getUTCHours();
+      const m   = String(d.getUTCMinutes()).padStart(2, '0');
+      const sec = String(d.getUTCSeconds()).padStart(2, '0');
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      const h12  = h % 12 || 12;
+      return `${h12}:${m}:${sec} ${ampm}`;
+    }
+  }
+  return s;
+}
+
 // ── PARSE SHEET ROWS → transaction objects ─────────────────────────────────
 // Sheet columns: 0=TxnID 1=Date 2=Time 3=StoreID 4=CashierID 5=Line#
 //                6=ItemCode 7=Desc 8=Qty 9=UnitPrice 10=LineTotal
@@ -63,7 +81,7 @@ function parseSheetRows(rows) {
       txnMap[txnId] = {
         transactionId:    txnId,
         date:             normalizeDate(row[1]),
-        time:             String(row[2]),
+        time:             normalizeTime(row[2]),
         storeId:          String(row[3]),
         cashierId:        String(row[4]),
         paymentMethod:    String(row[11]),
